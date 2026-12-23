@@ -191,6 +191,10 @@ build_atlas <- function(atlas) {
     labels = lut$idx,
     lut = lut,
     replace_labels = aseg_thalamus,
+    # Both source volumes are RAS, and mni152.register.dat assumes LAS, so
+    # applying it mirrors left against right. Their headers carry a correct
+    # MNI affine, so the header registration is the one to use.
+    registration = "header",
     output_file = file.path(work_dir, sprintf("%s_in_aseg.nii.gz", atlas))
   )
 
