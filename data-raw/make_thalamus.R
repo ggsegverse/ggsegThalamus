@@ -194,16 +194,8 @@ build_atlas <- function(atlas) {
   offset_file <- file.path(work_dir, sprintf("%s_offset.nii.gz", atlas))
   RNifti::writeNifti(RNifti::asNifti(shifted, reference = vol), offset_file)
 
-  # The published volumes are right-handed (RAS); mni152.register.dat
-  # assumes LAS, so the grid is reordered first. World positions do not
-  # change.
-  offset_las <- reorient_volume(
-    offset_file,
-    file.path(work_dir, sprintf("%s_offset_las.nii.gz", atlas))
-  )
-
   merged <- prepare_subcortical_mni152(
-    input_volume = offset_las,
+    input_volume = offset_file,
     labels = lut$idx,
     lut = lut,
     replace_labels = aseg_thalamus,
