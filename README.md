@@ -11,7 +11,7 @@
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
-Thalamic nuclei parcellations for the ggseg ecosystem.
+Thalamic nuclei parcellations for the ggsegverse.
 
 Two published atlases of the thalamus, from different modalities:
 
