@@ -95,6 +95,7 @@ pak::pak("ggsegverse/ggsegThalamus")
 #| label: plot-hcp
 #| fig-height: 6
 library(ggseg)
+library(ggseg.formats)
 library(ggsegThalamus)
 
 plot(thalamus_hcp())
