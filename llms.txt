@@ -1,6 +1,6 @@
 # ggsegThalamus
 
-Thalamic nuclei parcellations for the ggseg ecosystem.
+Thalamic nuclei parcellations for the ggsegverse.
 
 Two published atlases of the thalamus, from different modalities:
 

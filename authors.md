@@ -17,13 +17,13 @@ Source:
 [`DESCRIPTION`](https://github.com/ggsegverse/ggsegThalamus/blob/main/DESCRIPTION)
 
 Mowinckel A, Vidal-Pineiro D (2026). *ggsegThalamus: Thalamic Nuclei
-Atlases for the 'ggsegverse' Ecosystem*. R package version 0.1.0,
+Atlases for the 'ggsegverse' Ecosystem*. R package version 0.1.1,
 <https://github.com/ggsegverse/ggsegThalamus>.
 
     @Manual{,
       title = {ggsegThalamus: Thalamic Nuclei Atlases for the 'ggsegverse' Ecosystem},
       author = {Athanasia Mo Mowinckel and Didac Vidal-Pineiro},
       year = {2026},
-      note = {R package version 0.1.0},
+      note = {R package version 0.1.1},
       url = {https://github.com/ggsegverse/ggsegThalamus},
     }
