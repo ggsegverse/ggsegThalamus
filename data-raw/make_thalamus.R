@@ -10,8 +10,8 @@
 # Both ship as labelled volumes on the FSL-MNI152 grid with no anatomical
 # context, so as with the other MNI152 subcortical atlases in the ggsegverse
 # they are embedded into the fsaverage5 aseg with
-# prepare_subcortical_mni152(), and aseg_context() then demotes the
-# surrounding brain to grey.
+# prepare_subcortical_mni152(), which declares the surrounding brain as grey
+# anatomical context.
 #
 # Unlike the whole-subcortex atlases, these cover the thalamus alone, so only
 # the aseg's thalamus is cleared. The default replaces every lumped
@@ -55,6 +55,14 @@ source_dir <- file.path(data_raw, "source")
 # and a pipeline that finds parcels there reads them as the cortex and builds
 # the brain silhouette out of them instead of the cortical ribbon.
 id_offset <- 300L
+
+# Slabs kept per atlas: the fewest that still draw every nucleus, with one
+# of each plane. Asserted after the build, since the choice is a measurement
+# of the geometry and goes stale when that changes.
+keep_views <- list(
+  hcp = c("axial_1", "coronal_1"),
+  thomas = c("coronal_1", "axial_2")
+)
 
 # Only the thalamus is subdivided, so only the thalamus is cleared.
 aseg_thalamus <- c(10L, 49L)
@@ -147,7 +155,7 @@ read_lut <- function(atlas) {
 # background the rest sits on and the only geometry present in every view.
 draw_order <- function(atlas) {
   drawn <- atlas_geom(atlas)$label
-  is_silhouette <- grepl("^cortex", drawn)
+  is_silhouette <- drawn %in% ggseg.formats::atlas_context(atlas)
   by_structure <- function(x) {
     x[order(
       toupper(sub("_(Left|Right)$", "", x)),
@@ -220,17 +228,54 @@ build_atlas <- function(atlas) {
   # and read as shapes, so they take a heavy pass; the silhouette is a
   # gyrified ribbon whose detail *is* the anatomy, and smoothing it that hard
   # closes the sulci and fills the interior back in.
+  # No demotion step: `prepare_subcortical_mni152()` declares the surrounding
+  # anatomy as context in the table it returns, and the table is what decides
+  # what is drawn.
+  #
+  # It declares all of it, so the cerebral white matter arrives as a solid
+  # shape filling the inside of the cortical ribbon, which reads as a blob
+  # rather than as cortex. Punch it out of the ribbon, then drop the
+  # structures this atlas does not want behind its nuclei. The punch comes
+  # first: remove the white matter and there is nothing left to subtract.
+  #
+  # The posterior fossa goes too. This atlas parcels nothing there, so the
+  # cerebellum and brainstem are a grey blob under the ribbon that orients
+  # nobody; the ribbon does that job on its own. Both operands are aseg
+  # labels, so they are spelled, not guessed.
   out <- raw |>
-    aseg_context(
-      focus = paste(lut$label, collapse = "|"),
+    ggseg.formats::atlas_region_op(
+      x = "Cerebral-Cortex$",
+      y = "Cerebral-White-Matter$",
+      action = "difference",
+      into = "cortex"
+    ) |>
+    ggseg.formats::atlas_region_remove(
+      paste(
+        "Cerebral-Cortex$",
+        "Cerebral-White-Matter",
+        "Cerebellum",
+        "Brain-Stem",
+        "WM-hypointensities",
+        "-Ventricle",
+        "-Vent$",
+        "CSF",
+        "choroid-plexus",
+        "vessel",
+        "CC_",
+        sep = "|"
+      ),
       match_on = "label"
     ) |>
     atlas_view_gather() |>
-    atlas_dilate(0.6, exclude = "^cortex") |>
-    atlas_simplify(keep = 0.2, labels = "^cortex") |>
-    atlas_simplify(keep = 0.35, exclude = "^cortex") |>
-    atlas_smooth(smoothness = 0.3, labels = "^cortex") |>
-    atlas_smooth(smoothness = 0.9, exclude = "^cortex") |>
+    atlas_dilate(0.6, exclude = ggseg.formats::context()) |>
+    atlas_simplify(keep = 0.2, labels = ggseg.formats::context()) |>
+    atlas_simplify(keep = 0.35, exclude = ggseg.formats::context()) |>
+    atlas_smooth(smoothness = 0.3, labels = ggseg.formats::context()) |>
+    atlas_smooth(smoothness = 0.9, exclude = ggseg.formats::context()) |>
+    # The two slabs that between them draw every nucleus, one of each plane.
+    # The other two repeated what these already show. Measured per atlas,
+    # because the two parcellations cut the thalamus differently.
+    atlas_view_keep(keep_views[[atlas]]) |>
     draw_order()
 
   out <- atlas_core_add(
@@ -242,6 +287,14 @@ build_atlas <- function(atlas) {
     ),
     by = "region"
   )
+
+  undrawn <- ggseg.formats::atlas_undrawn(out)
+  if (length(undrawn)) {
+    cli::cli_abort(c(
+      "The kept slabs no longer draw every nucleus of {.val {atlas}}.",
+      "x" = "Undrawn: {.val {undrawn}}"
+    ))
+  }
 
   cli::cli_alert_success(
     "{length(atlas_labels(out))} nuclei in {length(atlas_views(out))} views"
