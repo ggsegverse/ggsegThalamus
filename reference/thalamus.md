@@ -65,7 +65,7 @@ thalamus_hcp()
 #> Type: subcortical
 #> Regions: 7
 #> Hemispheres: left, right
-#> Views: axial_1, axial_2, coronal_1, coronal_2
+#> Views: axial_1, coronal_1
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
@@ -92,6 +92,17 @@ thalamus_hcp()
 #> 8                                          Pulvinar_Right
 #> 9                                          Anterior_Right
 #> 10                                     Medio_Dorsal_Right
+#>                                              display
+#> 1                                           Pulvinar
+#> 2                                           Anterior
+#> 3                                       Medio_Dorsal
+#> 4                              Ventral_Latero_Dorsal
+#> 5  Central_Lateral-Lateral_Posterior-Medial_Pulvinar
+#> 6                                   Ventral_Anterior
+#> 7                             Ventral_Latero_Ventral
+#> 8                                           Pulvinar
+#> 9                                           Anterior
+#> 10                                      Medio_Dorsal
 #>                                                             name
 #> 1                                                       Pulvinar
 #> 2                                                Anterior nuclei
