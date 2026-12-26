@@ -1,3 +1,7 @@
+# ggsegThalamus 0.1.1
+
+- The package describes itself as part of the ggsegverse
+
 # ggsegThalamus 0.1.0
 
 * `thalamus_hcp` and `thalamus_thomas` are rebuilt with the current
