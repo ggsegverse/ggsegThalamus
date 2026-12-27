@@ -79,6 +79,7 @@ pak::pak("ggsegverse/ggsegThalamus")
 
 ``` r
 library(ggseg)
+library(ggseg.formats)
 library(ggsegThalamus)
 
 plot(thalamus_hcp())
