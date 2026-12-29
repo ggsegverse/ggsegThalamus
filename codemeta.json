@@ -4,6 +4,7 @@
   "identifier": "ggsegThalamus",
   "description": "Thalamic nuclei parcellations for the 'ggseg' ecosystem: the diffusion-based grouping of Najdenovska et al. (2018) and the structural-MRI THOMAS segmentation of Su et al. (2019). Provides 'ggseg_atlas' objects with 2D polygon geometry and 3D mesh data, for use with 'ggseg' and 'ggseg3d'.",
   "name": "ggsegThalamus: Thalamic Nuclei Atlases for the 'ggsegverse' Ecosystem",
+  "relatedLink": "https://ggsegverse.github.io/ggsegThalamus/",
   "codeRepository": "https://github.com/ggsegverse/ggsegThalamus",
   "issueTracker": "https://github.com/ggsegverse/ggsegThalamus/issues",
   "license": "https://spdx.org/licenses/MIT",
@@ -156,7 +157,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "1179.112KB",
+  "fileSize": "806.378KB",
   "releaseNotes": "https://github.com/ggsegverse/ggsegThalamus/blob/main/NEWS.md",
   "readme": "https://github.com/ggsegverse/ggsegThalamus/blob/main/README.md",
   "contIntegration": "https://github.com/ggsegverse/ggsegThalamus/actions/workflows/R-CMD-check.yaml",

@@ -34,7 +34,7 @@ Remotes:
     ggsegverse/ggseg,
     ggsegverse/ggseg.formats,
     ggsegverse/ggseg3d
-URL: https://github.com/ggsegverse/ggsegThalamus
+URL: https://ggsegverse.github.io/ggsegThalamus/, https://github.com/ggsegverse/ggsegThalamus
 BugReports: https://github.com/ggsegverse/ggsegThalamus/issues
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
