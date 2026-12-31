@@ -1,5 +1,9 @@
 # Changelog
 
+## ggsegThalamus 0.1.2
+
+- The package describes itself as part of the ggsegverse
+
 ## ggsegThalamus 0.1.1
 
 - The package describes itself as part of the ggsegverse
