@@ -196,13 +196,13 @@ build_atlas <- function(atlas) {
 
   merged <- prepare_subcortical_mni152(
     input_volume = offset_file,
-    labels = lut$idx,
+    idx = lut$idx,
     lut = lut,
-    replace_labels = aseg_thalamus,
+    replace_idx = aseg_thalamus,
     output_file = file.path(work_dir, sprintf("%s_in_aseg.nii.gz", atlas))
   )
 
-  slabs <- subcortical_slabs(
+  slabs <- subcortical_views(
     merged$volume,
     labels = lut$idx,
     coronal = 2,
@@ -214,7 +214,7 @@ build_atlas <- function(atlas) {
     input_volume = merged,
     atlas_name = paste0("thalamus_", atlas),
     output_dir = work_dir,
-    slabs = slabs,
+    views = slabs,
     skip_existing = FALSE,
     cleanup = FALSE
   )
@@ -268,9 +268,9 @@ build_atlas <- function(atlas) {
     ) |>
     atlas_view_gather() |>
     atlas_dilate(0.6, exclude = ggseg.formats::context()) |>
-    atlas_simplify(keep = 0.2, labels = ggseg.formats::context()) |>
+    atlas_simplify(keep = 0.2, pattern = ggseg.formats::context()) |>
     atlas_simplify(keep = 0.35, exclude = ggseg.formats::context()) |>
-    atlas_smooth(smoothness = 0.3, labels = ggseg.formats::context()) |>
+    atlas_smooth(smoothness = 0.3, pattern = ggseg.formats::context()) |>
     atlas_smooth(smoothness = 0.9, exclude = ggseg.formats::context()) |>
     # The two slabs that between them draw every nucleus, one of each plane.
     # The other two repeated what these already show. Measured per atlas,
